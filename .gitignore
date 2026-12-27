@@ -1,0 +1,22 @@
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*:Zone.Identifier
+
+# Temporary / build outputs
+*.tmp
+*.bak
+*.log
+build/
+dist/
+
+# Local secrets (none expected, kept as standard hygiene)
+.env
+.env.*
+secrets.h
+**/secrets.h
+*.pem
+*.key

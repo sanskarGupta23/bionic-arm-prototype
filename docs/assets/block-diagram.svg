@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">Bionic Arm Prototype — System Block Diagram</title>
+  <desc>Redrawn system block diagram based on the archived Project Exhibition 1 diagram, correcting the Arduino Uno label typo. Shows Power Supply connected to Arduino Uno, Joystick 1 and Joystick 2 as inputs to Arduino Uno, Servo Driver connected between Arduino Uno and Servo 1 through Servo 4, and an Actuators block connected to Arduino Uno as drawn in the original diagram.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .grid-line { stroke: #e2e8f0; stroke-width: 1; }
+      .frame { fill: none; stroke: #cbd5e1; stroke-width: 1.5; }
+      .title { font: 700 18px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 12px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #475569; }
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 1.8; rx: 12; }
+      .box-core { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2.2; }
+      .box-pwr { fill: #fef3c7; stroke: #b45309; stroke-width: 1.8; }
+      .box-drv { fill: #ecfeff; stroke: #0e7490; stroke-width: 1.8; }
+      .box-in { fill: #f0fdf4; stroke: #15803d; stroke-width: 1.8; }
+      .box-muted { fill: #f1f5f9; stroke: #64748b; stroke-width: 1.6; stroke-dasharray: 5 4; }
+      .lbl { font: 600 14px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #0f172a; text-anchor: middle; }
+      .sub { font: 400 11px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #475569; text-anchor: middle; }
+      .tag { font: 600 11px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #15803d; text-anchor: middle; letter-spacing: 0.6px; }
+      .edge { fill: none; stroke: #475569; stroke-width: 1.8; }
+      .edge-lbl { font: 500 11px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #334155; text-anchor: middle; }
+      .foot { font: 400 11px 'Segoe UI', system-ui, -apple-system, sans-serif; fill: #64748b; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" class="grid-line" fill="none"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="520" rx="14" class="bg"/>
+  <rect width="960" height="520" rx="14" fill="url(#grid)" opacity="0.55"/>
+  <rect x="1" y="1" width="958" height="518" rx="13" class="frame"/>
+
+  <!-- Header -->
+  <text x="36" y="42" class="title">Bionic Arm Prototype — System Block Diagram</text>
+  <text x="36" y="62" class="subtitle">Redrawn from archived Project Exhibition 1 diagram · “Aruino Uno” corrected to “Arduino Uno”</text>
+
+  <!-- Connections -->
+  <!-- Servos -> Servo Driver (visual flow from Driver out to Servos) -->
+  <path d="M 275 245 C 225 245, 225 135, 175 135" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 275 256 C 225 256, 225 215, 175 215" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 275 268 C 225 268, 225 295, 175 295" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 275 280 C 225 280, 225 375, 175 375" class="edge" marker-end="url(#arrow)"/>
+
+  <!-- Arduino Uno -> Servo Driver (I2C) -->
+  <path d="M 520 262 L 430 262" class="edge" marker-end="url(#arrow)"/>
+  <text x="475" y="252" class="edge-lbl">I2C (SDA / SCL)</text>
+
+  <!-- Power Supply -> Arduino Uno -->
+  <path d="M 625 154 L 625 204" class="edge" marker-end="url(#arrow)"/>
+  <text x="668" y="184" class="edge-lbl">Power</text>
+
+  <!-- Joystick 1 & 2 -> Arduino Uno -->
+  <path d="M 525 398 C 525 358, 595 358, 595 322" class="edge" marker-end="url(#arrow)"/>
+  <path d="M 725 398 C 725 358, 655 358, 655 322" class="edge" marker-end="url(#arrow)"/>
+
+  <!-- Input indicator arrow -->
+  <polygon points="625,356 613,372 620,372 620,400 630,400 630,372 637,372" fill="#dcfce7" stroke="#15803d" stroke-width="1.3"/>
+  <text x="625" y="422" class="tag">INPUT</text>
+
+  <!-- Arduino Uno -> Actuators (as drawn in original diagram) -->
+  <path d="M 730 262 L 792 262" class="edge" marker-end="url(#arrow)"/>
+
+  <!-- Left column: Servos 1-4 -->
+  <g>
+    <rect x="48" y="106" width="124" height="58" rx="10" class="box"/>
+    <text x="110" y="133" class="lbl">Servo 1</text>
+    <text x="110" y="150" class="sub">Channel 0 (diagram)</text>
+  </g>
+  <g>
+    <rect x="48" y="186" width="124" height="58" rx="10" class="box"/>
+    <text x="110" y="213" class="lbl">Servo 2</text>
+    <text x="110" y="230" class="sub">Channel 1 (diagram)</text>
+  </g>
+  <g>
+    <rect x="48" y="266" width="124" height="58" rx="10" class="box"/>
+    <text x="110" y="293" class="lbl">Servo 3</text>
+    <text x="110" y="310" class="sub">Channel 2 (diagram)</text>
+  </g>
+  <g>
+    <rect x="48" y="346" width="124" height="58" rx="10" class="box"/>
+    <text x="110" y="373" class="lbl">Servo 4</text>
+    <text x="110" y="390" class="sub">Channel 3 (diagram)</text>
+  </g>
+
+  <!-- Servo Driver -->
+  <g>
+    <rect x="275" y="214" width="152" height="96" rx="12" class="box-drv"/>
+    <text x="351" y="256" class="lbl">Servo Driver</text>
+    <text x="351" y="275" class="sub">PCA9685 16-ch PWM</text>
+    <text x="351" y="291" class="sub">(from wiring diagram)</text>
+  </g>
+
+  <!-- Power Supply -->
+  <g>
+    <rect x="548" y="88" width="154" height="64" rx="12" class="box-pwr"/>
+    <text x="625" y="117" class="lbl">Power Supply</text>
+    <text x="625" y="135" class="sub">Review servo rail rating*</text>
+  </g>
+
+  <!-- Arduino Uno -->
+  <g>
+    <rect x="520" y="206" width="210" height="112" rx="14" class="box-core"/>
+    <text x="625" y="256" class="lbl" style="font-size:17px;">Arduino Uno</text>
+    <text x="625" y="277" class="sub">Controller (spelling corrected)</text>
+    <text x="625" y="295" class="sub">USB / analog input / I2C</text>
+  </g>
+
+  <!-- Joysticks -->
+  <g>
+    <rect x="454" y="400" width="142" height="62" rx="10" class="box-in"/>
+    <text x="525" y="429" class="lbl">Joystick 1</text>
+    <text x="525" y="446" class="sub">Analog A0 / A1</text>
+  </g>
+  <g>
+    <rect x="654" y="400" width="142" height="62" rx="10" class="box-in"/>
+    <text x="725" y="429" class="lbl">Joystick 2</text>
+    <text x="725" y="446" class="sub">Analog A2 / A3</text>
+  </g>
+
+  <!-- Actuators (dashed to note ambiguous duplicate label in original block diagram) -->
+  <g>
+    <rect x="795" y="226" width="128" height="72" rx="10" class="box-muted"/>
+    <text x="859" y="258" class="lbl">Actuators</text>
+    <text x="859" y="275" class="sub">As in original</text>
+    <text x="859" y="289" class="sub">block diagram*</text>
+  </g>
+
+  <!-- Footnote -->
+  <text x="36" y="496" class="foot" style="font-size:10.5px;">* Original diagram also included a separate “Actuators” block; no non-servo actuators appear in the wiring diagram. Review servo power rail before replication.</text>
+</svg>
