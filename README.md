@@ -1,9 +1,6 @@
 # Bionic Arm Prototype
 
-![Status](https://img.shields.io/badge/Status-Archived%20Hardware%20Prototype-d97706?style=flat-square)
-![Controller](https://img.shields.io/badge/Controller-Arduino%20Uno-0e7490?style=flat-square)
-![Driver](https://img.shields.io/badge/PWM%20Driver-PCA9685%20(16--ch)-334155?style=flat-square)
-![Firmware](https://img.shields.io/badge/Firmware-Not%20Archived-64748b?style=flat-square)
+**Archived Hardware Prototype** · **Arduino Uno** · **PCA9685 16-channel PWM driver** · **Firmware Not Archived**
 
 > **Archive Notice:** This repository preserves documentation and visual artifacts from an early college hardware prototype (non-CV Project Exhibition 1, October 2024). It is **not** a completed, tested, or production-ready robotics system. No Arduino firmware (`.ino`), CAD files, or quantitative test logs are currently archived here.
 
