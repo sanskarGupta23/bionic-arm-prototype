@@ -1,53 +1,81 @@
-# Bionic Arm Prototype
+<a id="top"></a>
 
-**Archived Hardware Prototype** · **Arduino Uno** · **PCA9685 16-channel PWM driver** · **Firmware Not Archived**
+<div align="center">
 
-> **Archive Notice:** This repository preserves documentation and visual artifacts from an early college hardware prototype (non-CV Project Exhibition 1, October 2024). It is **not** a completed, tested, or production-ready robotics system. No Arduino firmware (`.ino`), CAD files, or quantitative test logs are currently archived here.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/hero-light.svg">
+  <img alt="Bionic Arm Prototype — Archived Hardware Project using Arduino Uno, PCA9685 16-channel PWM driver, and 4 servos. Firmware not archived." src="./docs/assets/hero-dark.svg" width="100%">
+</picture>
+
+<br/>
+
+<sub>**ARCHIVED HARDWARE PROTOTYPE** &nbsp;·&nbsp; **ARDUINO UNO** &nbsp;·&nbsp; **PCA9685 16-CHANNEL PWM DRIVER** &nbsp;·&nbsp; **FIRMWARE NOT ARCHIVED**</sub>
+
+<br/><br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/status-panel-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/status-panel-light.svg">
+  <img alt="Project Status: Hardware prototype documented; Firmware not archived; CAD files unavailable; Performance testing not documented; Electrical design requires review (PCA9685 V+ to Arduino VIN)." src="./docs/assets/status-panel-dark.svg" width="100%">
+</picture>
+
+</div>
+
+> [!NOTE]
+> **Archive Notice:** This repository preserves visual documentation from an early college hardware prototype (non-CV Project Exhibition 1, October 2024). It is **not** a completed, tested, or production-ready robotics system. No Arduino firmware (`.ino`), CAD files, or quantitative test logs are currently archived here.
+
+<details>
+  <summary><sub>Accessible status summary (text)</sub></summary>
+
+- **Hardware prototype:** Documented — physical cardboard prototype photo and diagrams archived.
+- **Firmware:** Not archived — no `.ino` or C++ source sketch is present.
+- **CAD:** Unavailable — no `.f3d`, `.stl`, or `.step` files are included.
+- **Performance testing:** Not documented — no payload, accuracy, repeatability, or endurance logs exist.
+- **Electrical design:** Requires review — archived wiring connects `PCA9685 V+` to `Arduino Uno VIN`.
+
+</details>
 
 ---
 
-## Overview
+## `01` &nbsp; Prototype Photograph
 
-The **Bionic Arm Prototype** explored a low-cost, joystick-driven multi-servo arm built with cardboard structural segments, an **Arduino Uno**, a **PCA9685 16-channel PWM servo driver**, **four servo motors**, and **two dual-axis analog thumbstick joysticks**.
+<div align="center">
 
-This repository intentionally separates **intended design** from **evidenced artifacts**:
+<img alt="Cardboard-built Bionic Arm prototype mounted on a box base with two analog thumbstick joysticks, micro servo wiring, and a USB cable" src="./docs/assets/prototype.png" width="460">
 
-| Area | Status | What Available Evidence Shows |
-|---|---|---|
-| Structural prototype | **Photographed** | Cardboard arm segments with micro servo(s) mounted on a cardboard/box base with two thumbstick joysticks and a USB cable. |
-| System block diagram | **Archived (redrawn SVG)** | High-level design redrawn from the original diagram with the `Aruino Uno` label corrected to `Arduino Uno`. |
-| Wiring diagram | **Archived (Fritzing PNG)** | Preserves original plotted connections; contains a power-rail design (`PCA9685 V+` → `Arduino VIN`) requiring electrical review before replication. |
-| Joystick control / motion | **Not verified** | Original `.ino` firmware is missing from the archive; joystick mapping, servo sweeps, trajectory planning, and repeatability cannot be verified. |
-| CAD / 3D-printed structure | **Not archived** | No `.f3d`, `.stl`, or `.step` files are included; the photographed build uses cardboard. |
-| Quantitative performance | **Not measured** | No payload, accuracy, range-of-motion, power-draw, or endurance logs exist. |
+<sub>*Physical cardboard prototype photographed with dual analog thumbstick modules, visible servo wiring, and USB cable.*<br/>*Cropped to emphasize the actual hardware; original photograph preserved unchanged.*</sub>
 
----
+</div>
 
-## Prototype Photograph
+<br/>
 
-<p align="center">
-  <img alt="Cardboard-built Bionic Arm prototype mounted on a box base with two analog thumbstick joysticks, micro servo wiring, and a USB cable" src="./docs/assets/prototype.png" width="460">
-</p>
-
-*Physical cardboard prototype photographed with dual thumbstick joystick modules and visible servo wiring (cropped to focus on the hardware; original photo preserved unchanged).*
+| Evidenced by Archive | Not Evidenced by Archive |
+|---|---|
+| Cardboard structural arm mounted on a box base | 3D-printed or load-rated chassis / CAD model |
+| Micro servo(s) and orange jumper leads attached to arm | Exact servo model numbers, torque, or operating voltage |
+| Dual analog thumbstick modules on the base | Verified joystick-to-joint mapping or smooth motion |
+| USB cable exiting the base enclosure | Quantitative payload, accuracy, or endurance tests |
 
 ---
 
-## System Block Diagram
+## `02` &nbsp; Technical Gallery
+
+### System Block Diagram
 
 <p align="center">
   <img alt="Redrawn Bionic Arm system block diagram showing Power Supply, Arduino Uno, Joystick 1 (A0/A1), Joystick 2 (A2/A3), PCA9685 Servo Driver over I2C, Servos 1 through 4, and the Actuators block from the original diagram" src="./docs/assets/block-diagram.svg" width="100%">
 </p>
 
-*Clean SVG redraw of the archived block diagram with `"Aruino Uno"` corrected to `"Arduino Uno"`. The dashed `Actuators` block is retained from the original sketch for fidelity; no non-servo actuators appear in the wiring diagram.*
+<sub>*Clean SVG redraw of the archived block diagram with `"Aruino Uno"` corrected to `"Arduino Uno"`. The dashed `Actuators` block reflects the original sketch; no non-servo actuators appear in the wiring diagram.*</sub>
 
----
-
-## Wiring Diagram
+### Wiring Diagram (Original Connections Preserved)
 
 <p align="center">
   <img alt="Archived Fritzing wiring diagram connecting Arduino Uno, PCA9685 16-channel PWM driver, 4 servo motors on channels 0 to 3, 2 analog joysticks on A0 to A3, a breadboard, and a power-rail indicator LED with series resistor" src="./docs/assets/wiring-diagram.png" width="100%">
 </p>
+
+<sub>*Exported from the archived Fritzing diagram with all plotted connections left unchanged. See the electrical power-supply warning below before replicating.*</sub>
 
 > [!WARNING]
 > **Electrical Power-Supply Caveat (Requires Review Before Replication):**
@@ -58,67 +86,86 @@ This repository intentionally separates **intended design** from **evidenced art
 
 ---
 
-## Hardware Components & Archived Pin Mapping
+## `03` &nbsp; Hardware Specification &amp; Pin Map
 
-Traced directly from [`docs/assets/wiring-diagram.png`](./docs/assets/wiring-diagram.png). Joint assignments for individual servo channels and exact resistor value are **not documented** in the archived materials.
+Traced directly from [`docs/assets/wiring-diagram.png`](./docs/assets/wiring-diagram.png). Unrecorded specifications (exact servo models, channel-to-joint mapping, LED resistor value) are intentionally left blank rather than guessed.
 
-| Component | Qty | Interface / Pins (from Wiring Diagram) | Notes |
+| Component | Qty | Archived Pin / Bus Mapping | Status / Notes |
 |---|---|---|---|
-| Arduino Uno | 1 | `I2C` (`SDA`, `SCL`), `A0–A3`, `5V`, `GND`, `VIN` | Controller board; USB cable visible in prototype photo. |
-| PCA9685 16-channel 12-bit PWM driver | 1 | `SCL` → Uno `SCL`, `SDA` → Uno `SDA`, `VCC` → `5V` rail, `GND` → `GND` rail, `V+` → Uno `VIN` *(flagged)*, `OE` unconnected | Drives servo PWM channels `0–3`. |
-| Servo motors | 4 | PCA9685 channels `0`, `1`, `2`, `3` | Channel-to-joint mapping not recorded. |
-| Analog thumbstick joystick 1 (left) | 1 | `VRX` → `A0`, `VRY` → `A1`, `+5V` → `5V` rail, `GND` → `GND` rail, `SW` unconnected | Axis mapping unverified without firmware. |
-| Analog thumbstick joystick 2 (right) | 1 | `VRY` → `A2`, `VRX` → `A3`, `+5V` → `5V` rail, `GND` → `GND` rail, `SW` unconnected | Axis mapping unverified without firmware. |
-| Blue LED + series resistor | 1 each | Across breadboard `5V` and `GND` rails | Power-rail indicator only (not wired to a digital GPIO); resistor value unverified. |
-| Solderless breadboard | 1 | Power distribution rails | Distributes `5V` and `GND` from Uno to driver, joysticks, and LED. |
+| **Arduino Uno** | 1 | `I2C` (`SDA`, `SCL`) · `A0–A3` · `5V`, `GND`, `VIN` | Controller; USB cable visible in prototype photo. |
+| **PCA9685 16-ch PWM Driver** | 1 | `SCL`→`SCL`, `SDA`→`SDA`, `VCC`→`5V`, `GND`→`GND`, `V+`→`VIN` *(flagged)*, `OE` open | Generates PWM on channels `0–3`. |
+| **Servo Motors** | 4 | PCA9685 channels `0`, `1`, `2`, `3` | Channel-to-joint mapping &amp; ratings not documented. |
+| **Joystick 1 (left)** | 1 | `VRX`→`A0`, `VRY`→`A1`, `+5V`→`5V`, `GND`→`GND`, `SW` open | Axis behavior unverified without firmware. |
+| **Joystick 2 (right)** | 1 | `VRY`→`A2`, `VRX`→`A3`, `+5V`→`5V`, `GND`→`GND`, `SW` open | Axis behavior unverified without firmware. |
+| **Blue LED + Resistor** | 1 ea | Across breadboard `5V` and `GND` rails | Power-rail indicator only (not GPIO-driven); resistor value unverified. |
+| **Breadboard** | 1 | Power rails | Distributes `5V` and `GND` from Uno. |
 
-See [`docs/architecture.md`](./docs/architecture.md) for a fuller breakdown of the archived design versus unverified elements.
+Full pin tables and design caveats: [`docs/architecture.md`](./docs/architecture.md).
 
 ---
 
-## Kinematics Reference (From Presentation)
+## `04` &nbsp; Two-Link Forward Kinematics
 
-The original progress presentation referenced a standard two-link planar forward-kinematics model to describe end-effector position in the arm plane:
+Conceptual planar model referenced in the original October 2024 progress presentation for estimating end-effector position in the arm plane:
 
 $$x = L_1 \cos(\theta_1) + L_2 \cos(\theta_1 + \theta_2)$$
 
 $$y = L_1 \sin(\theta_1) + L_2 \sin(\theta_1 + \theta_2)$$
 
-where $L_1$ and $L_2$ are the lengths of the two arm segments and $\theta_1, \theta_2$ are the corresponding joint angles.
+| Symbol | Meaning | Archived Value |
+|---|---|---|
+| $L_1, L_2$ | Lengths of the first and second arm links | Not recorded |
+| $\theta_1, \theta_2$ | Joint angles measured in the arm plane | Not recorded |
+| $(x, y)$ | Planar end-effector coordinates | Conceptual only |
 
-*These equations were presented as conceptual background only; no link lengths, measured joint angles, inverse-kinematics solver, or implemented control code are archived in this repository.*
-
----
-
-## Limitations & Missing Source Files
-
-- **No firmware archived:** See [`firmware/README.md`](./firmware/README.md). No `.ino` or C++ source code is present.
-- **No CAD or Fritzing source files:** Only exported diagram images are available (`.f3d`, `.stl`, `.step`, and `.fzz` files are missing).
-- **Power-rail design unreviewed:** PCA9685 `V+` wired to Arduino Uno `VIN` in the archived Fritzing image must be redesigned before powering servos safely.
-- **No test data or demonstration video:** Motion smoothness, torque limits, positioning accuracy, and joystick responsiveness have not been verified here.
-- **No exact BOM specs:** Exact servo models (torque/voltage ratings), resistor value, and power-supply rating are not documented in the archived files.
+<sub>*No physical link lengths, inverse-kinematics solver, trajectory planner, or implemented control loop are archived in this repository.*</sub>
 
 ---
 
-## Repository Structure
+## `05` &nbsp; Limitations &amp; Missing Artifacts
+
+- **Firmware not archived:** See [`firmware/README.md`](./firmware/README.md). No `.ino` or C++ source code is present.
+- **CAD &amp; Fritzing sources unavailable:** Only exported diagram images exist (`.f3d`, `.stl`, `.step`, and `.fzz` files are missing).
+- **Electrical design requires review:** `PCA9685 V+` → `Arduino Uno VIN` must be replaced with a dedicated regulated external servo supply sharing common `GND`.
+- **Unverified operation &amp; performance:** Joystick control, autonomous motion, trajectory planning, positioning accuracy, torque limits, and endurance have **not** been tested or documented here.
+- **Incomplete BOM details:** Exact servo part numbers, voltage/current ratings, LED series resistor value, and external power-supply rating are omitted from the archive.
+
+---
+
+## `06` &nbsp; Repository Layout &amp; References
 
 ```text
 bionic-arm-prototype/
 ├── README.md
 ├── .gitignore
 ├── docs/
-│   ├── architecture.md          # Detailed component notes, pin table & caveats
+│   ├── architecture.md
 │   └── assets/
-│       ├── block-diagram.svg    # Redrawn SVG ("Arduino Uno" spelling fixed)
-│       ├── wiring-diagram.png   # Original Fritzing layout + electrical review note
-│       └── prototype.png        # Cropped cardboard prototype photograph
+│       ├── hero-dark.svg / hero-light.svg
+│       ├── status-panel-dark.svg / status-panel-light.svg
+│       ├── footer-dark.svg / footer-light.svg
+│       ├── block-diagram.svg
+│       ├── wiring-diagram.png
+│       └── prototype.png
 └── firmware/
-    └── README.md                # Placeholder noting missing Arduino sketch
+    └── README.md
 ```
 
----
+- **Contributors (college prototype archive, October 2024):** Irwin Borges, Sanskar Gupta, Millan Aggarwal.
+- **Literature citation (from original presentation):** H. Kareemullah, *"Robotic Arm"*, *Computers &amp; Electrical Engineering*, Vol. 105, January 2023, 108539 — [ScienceDirect](https://www.sciencedirect.com/science/article/pii/S0045790622007546).
 
-## References & Attribution
+<br/>
 
-- **Project contributors (college prototype archive, October 2024):** Irwin Borges, Sanskar Gupta, Millan Aggarwal.
-- **Literature reference cited in original presentation:** H. Kareemullah, *"Robotic Arm"*, *Computers & Electrical Engineering*, Vol. 105, January 2023, 108539 — [ScienceDirect](https://www.sciencedirect.com/science/article/pii/S0045790622007546).
+<div align="center">
+
+<a href="#top">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/footer-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./docs/assets/footer-light.svg">
+    <img alt="sanskarGupta23/bionic-arm-prototype — Archived Hardware Prototype — Back to top" src="./docs/assets/footer-dark.svg" width="100%">
+  </picture>
+</a>
+
+<sub>[Repository](https://github.com/sanskarGupta23/bionic-arm-prototype) &nbsp;·&nbsp; [Architecture Notes](./docs/architecture.md) &nbsp;·&nbsp; [Firmware Status](./firmware/README.md) &nbsp;·&nbsp; Classification: **Archived Hardware Prototype**</sub>
+
+</div>

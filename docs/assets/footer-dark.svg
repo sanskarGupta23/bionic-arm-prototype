@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="72" viewBox="0 0 1200 72" role="img" aria-label="sanskarGupta23/bionic-arm-prototype — Archived Hardware Prototype">
+  <defs>
+    <clipPath id="ba-ft-d"><rect width="1200" height="72" rx="12"/></clipPath>
+  </defs>
+  <g clip-path="url(#ba-ft-d)">
+    <rect width="1200" height="72" fill="#0f0f13"/>
+    <rect x="0" y="0" width="5" height="72" fill="#ff5c35"/>
+    <text x="28" y="34" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="12.5" font-weight="700" letter-spacing="0.8" fill="#f4f1ea">sanskarGupta23/bionic-arm-prototype</text>
+    <text x="28" y="52" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="10.5" letter-spacing="1.1" fill="#7c7972">ARCHIVED HARDWARE PROTOTYPE · DOCUMENTATION &amp; DIAGRAMS ONLY</text>
+    <text x="1172" y="40" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#ff5c35">BACK TO TOP ↑</text>
+  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="70.5" rx="11.25" fill="none" stroke="#2a2a33" stroke-width="1.3"/>
+</svg>
