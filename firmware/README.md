@@ -1,16 +1,11 @@
 # Firmware
 
-No Arduino sketch (`.ino`) or C++ source code is currently archived in this repository.
+The joystick-control Arduino sketch recovered from the faculty-checked Project Exhibition I report (`docs/reports/BIONIC_ARM-REPORT.docx`, Appendix) is archived here:
 
-## Why This Folder Is Empty
+- [`bionic_arm_joystick.ino`](./bionic_arm_joystick.ino) — Arduino Uno + PCA9685 (`Adafruit_PWMServoDriver`, 50 Hz) reading two dual-axis analog joysticks (`A0`–`A3`) with deadzone (`20`) and reverse-mapping support.
 
-When this prototype archive was organized, only the visual documentation (`Block Diagram.png`, `Circuit Diagram .png`, and `Prototype.png`) was available. Rather than inventing placeholder code and presenting it as the original implementation, this directory intentionally remains empty.
+## Channel-Mapping Note
 
-## Expected Scope (If Recovered Later)
-
-Based solely on the archived wiring diagram, the original sketch would have needed to:
-
-- Communicate with the **PCA9685** over I2C (`SDA`, `SCL`) to command PWM channels `0–3`.
-- Read analog values from **Joystick 1** (`A0`, `A1`) and **Joystick 2** (`A2`, `A3`).
-
-If the original `.ino` sketch is recovered from a backup later, it should be placed here alongside the exact Arduino library versions and servo channel-to-joint mapping verified on the hardware.
+- The sketch in the report defines `SERVO1`–`SERVO4` on PCA9685 channels **`4`, `5`, `6`, and `7`**.
+- The archived Fritzing wiring diagram (`docs/assets/wiring-diagram.png`) depicts servos on channels **`0`–`3`**.
+- Verify exact channel-to-joint wiring and use a **dedicated regulated external 5 V/6 V servo supply** (common `GND` with Arduino Uno) before powering physical servos.

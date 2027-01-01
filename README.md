@@ -23,13 +23,13 @@
 </div>
 
 > [!NOTE]
-> **Archive Notice:** This repository preserves visual documentation from an early college hardware prototype (non-CV Project Exhibition 1, October 2024). It is **not** a completed, tested, or production-ready robotics system. No Arduino firmware (`.ino`), CAD files, or quantitative test logs are currently archived here.
+> **Archive Notice:** This repository preserves documentation and recovered firmware from an early college hardware prototype (Project Exhibition I, Dec 2024, supervised by Dr. Anurag Tiwari). It is **not** a production-ready robotics system. The faculty-checked report is archived at [`docs/reports/BIONIC_ARM-REPORT.docx`](./docs/reports/BIONIC_ARM-REPORT.docx), and the joystick-control Arduino sketch recovered from its Appendix is at [`firmware/bionic_arm_joystick.ino`](./firmware/bionic_arm_joystick.ino).
 
 <details>
   <summary><sub>Accessible status summary (text)</sub></summary>
 
-- **Hardware prototype:** Documented — physical cardboard prototype photo and diagrams archived.
-- **Firmware:** Not archived — no `.ino` or C++ source sketch is present.
+- **Hardware prototype:** Documented — physical cardboard prototype photo, diagrams, and faculty-checked report archived.
+- **Firmware:** Archived — [`firmware/bionic_arm_joystick.ino`](./firmware/bionic_arm_joystick.ino) recovered from the Project Exhibition I report Appendix (uses channels `4–7`; verify against wiring diagram channels `0–3`).
 - **CAD:** Unavailable — no `.f3d`, `.stl`, or `.step` files are included.
 - **Performance testing:** Not documented — no payload, accuracy, repeatability, or endurance logs exist.
 - **Electrical design:** Requires review — archived wiring connects `PCA9685 V+` to `Arduino Uno VIN`.
@@ -122,12 +122,12 @@ $$y = L_1 \sin(\theta_1) + L_2 \sin(\theta_1 + \theta_2)$$
 
 ---
 
-## `05` &nbsp; Limitations &amp; Missing Artifacts
+## `05` &nbsp; Limitations &amp; Notes
 
-- **Firmware not archived:** See [`firmware/README.md`](./firmware/README.md). No `.ino` or C++ source code is present.
+- **Firmware channel check:** See [`firmware/README.md`](./firmware/README.md). The recovered sketch (`firmware/bionic_arm_joystick.ino`) uses PCA9685 channels `4–7`, whereas the archived wiring diagram shows channels `0–3`.
 - **CAD &amp; Fritzing sources unavailable:** Only exported diagram images exist (`.f3d`, `.stl`, `.step`, and `.fzz` files are missing).
 - **Electrical design requires review:** `PCA9685 V+` → `Arduino Uno VIN` must be replaced with a dedicated regulated external servo supply sharing common `GND`.
-- **Unverified operation &amp; performance:** Joystick control, autonomous motion, trajectory planning, positioning accuracy, torque limits, and endurance have **not** been tested or documented here.
+- **Unverified quantitative performance:** Positioning accuracy, torque limits, and endurance logs are not documented here.
 - **Incomplete BOM details:** Exact servo part numbers, voltage/current ratings, LED series resistor value, and external power-supply rating are omitted from the archive.
 
 ---
@@ -140,6 +140,8 @@ bionic-arm-prototype/
 ├── .gitignore
 ├── docs/
 │   ├── architecture.md
+│   ├── reports/
+│   │   └── BIONIC_ARM-REPORT.docx
 │   └── assets/
 │       ├── hero-dark.svg / hero-light.svg
 │       ├── status-panel-dark.svg / status-panel-light.svg
@@ -148,7 +150,8 @@ bionic-arm-prototype/
 │       ├── wiring-diagram.png
 │       └── prototype.png
 └── firmware/
-    └── README.md
+    ├── README.md
+    └── bionic_arm_joystick.ino
 ```
 
 - **Contributors (college prototype archive, October 2024):** Irwin Borges, Sanskar Gupta, Millan Aggarwal.
